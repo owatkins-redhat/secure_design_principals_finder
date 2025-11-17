@@ -1,6 +1,6 @@
 # Security Design Principles Finder
 
-A Python application that analyzes code repositories for security vulnerabilities using local Large Language Models (LLMs) via Ollama.
+A Python application, developed with the assistance of AI, that analyzes code repositories for security vulnerabilities using local Large Language Models (LLMs) via Ollama.
 
 ## Features
 
