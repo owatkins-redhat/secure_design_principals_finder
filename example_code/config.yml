@@ -1,0 +1,45 @@
+# Example configuration file with security issues
+
+database:
+  host: localhost
+  port: 5432
+  username: admin
+  # VULNERABILITY: Hardcoded password in config file
+  password: SuperSecret123!
+  database: production_db
+
+api:
+  # VULNERABILITY: API key exposed in config
+  key: sk-1234567890abcdefghijklmnopqrstuvwxyz
+  endpoint: https://api.example.com
+  # VULNERABILITY: SSL verification disabled
+  verify_ssl: false
+
+redis:
+  host: 10.0.0.5
+  port: 6379
+  # VULNERABILITY: No authentication for Redis
+  password: null
+
+logging:
+  level: DEBUG
+  # VULNERABILITY: Sensitive data might be logged
+  log_sensitive_data: true
+  file: /var/log/app.log
+
+security:
+  # VULNERABILITY: Weak JWT secret
+  jwt_secret: secret
+  # VULNERABILITY: Long token expiration
+  token_expiration: 31536000  # 1 year
+  # VULNERABILITY: CORS allowing all origins
+  cors_allow_all: true
+  allowed_origins:
+    - "*"
+
+# VULNERABILITY: Default admin credentials
+admin:
+  username: admin
+  password: admin
+  email: admin@example.com
+
